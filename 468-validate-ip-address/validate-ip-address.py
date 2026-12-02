@@ -13,14 +13,18 @@ class Solution(object):
                 return "IPv4"
             else:
                 return "Neither"
-
-
         elif ":" in queryIP:
             ipv6 = queryIP.split(":")
             hex_digits = "0123456789abcdefABCDEF"
             if len(ipv6) == 8:
-                if all(1 <= len(item) <= 4 and all(c in hex_digits for c in item) for item in ipv6):
-                    return "IPv6"
+                for item in ipv6:
+                    if not (1 <= len(item) <= 4):
+                        return "Neither"
+                    for c in item:
+                        if c not in hex_digits:
+                            return "Neither"
+
+                return "IPv6"
             return "Neither"
         else:
             return "Neither"
