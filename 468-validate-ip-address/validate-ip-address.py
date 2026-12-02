@@ -3,14 +3,17 @@ class Solution(object):
         if "." in queryIP:
             ipv4=queryIP.split(".")
             if len(ipv4)==4:
-                if all(item.isdigit() and 0 <= int(item) <= 255 and str(int(item)) == item for item in ipv4):
-
-                    return "IPv4"
-                else:
-                    return "Neither"
+                for item in ipv4:
+                    if not item.isdigit():
+                        return "Neither"
+                    if not (0 <= int(item) <= 255):
+                        return "Neither"
+                    if str(int(item)) != item:
+                        return "Neither"
+                return "IPv4"
             else:
                 return "Neither"
-                
+
 
         elif ":" in queryIP:
             ipv6 = queryIP.split(":")
